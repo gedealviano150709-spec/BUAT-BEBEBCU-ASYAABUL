@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>UNTUK BEBEBCUU</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: linear-gradient(#1a0033, #330066);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+#box {
+  width: 90%;
+  max-width: 500px;
+  background: rgba(0,0,0,0.6);
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px #cc66ff;
+}
+
+#text {
+  font-size: 18px;
+  min-height: 100px;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px;
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  background: #9933ff;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #cc66ff;
+}
+
+#choices button {
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="box">
+  <div id="text"> HAIIIIII BEBEBBCUU</div>
+  <button onclick="next()">Next ➜</button>
+  <div id="choices"></div>
+</div>
+
+<script>
+let step = 0;
+
+function next() {
+  step++;
+  const text = document.getElementById("text");
+  const choices = document.getElementById("choices");
+  choices.innerHTML = "";
+
+  if (step === 1) {
+    text.innerHTML = "AKUU MAU NGSIH INI KE KAMUU, PENCET YAA";
+  }
+  else if (step === 2) {
+    text.innerHTML = "INI AKU BKIN BUAT KMU KRNAA AGI GA MOOD HRI INII"
+  }
+  else if (step === 3) {
+    text.innerHTML = "AKU BARU BELAJAR BIKIN, JADI YA MASIH JELEK GNII, MAAP YAA";
+  }
+  else if (step === 4) {
+    text.innerHTML = "SMOGA KMU SUKA YAA";
+  }
+  else if (step === 5) {
+    text.innerHTML = "PILIH DEH BEBB,JANGAN PILIH NEXT YAA";
+    showChoices([
+      {text: "iyaa aku lagi ga mood", action: choiceA},
+      {text: "iyaa aku ga mood bgt", action: choiceB}
+    ]);
+  }
+}
+
+function showChoices(options) {
+  const choices = document.getElementById("choices");
+  options.forEach(opt => {
+    let btn = document.createElement("button");
+    btn.innerText = opt.text;
+    btn.onclick = opt.action;
+    choices.appendChild(btn);
+  });
+}
+
+function choiceA() {
+  const text = document.getElementById("text");
+  text.innerHTML = "KAMUUU ITUU LUCUUUU, CANTIIIK DAN BAIKKK BEBB, JANGAN GALAU GALAUU YAAA, KLO AD MSLAH ATAU GA MOOD CRITAAA AJAAA KE AKUUU ";
+  nextSceneA();
+}
+
+function choiceB() {
+  const text = document.getElementById("text");
+  text.innerHTML = "KMUU JNGANN PRDULIIN APA KATA ORANGG, BKIN AJA HAL HAL YG KMU SUKAAA BEB, GAUSAH TKUT DIOMONGINN";
+  nextSceneA();
+}
+
+function nextSceneA() {
+  document.getElementById("choices").innerHTML = "";
+  setTimeout(() => {
+    document.getElementById("text").innerHTML =
+    "KLO ADA YG MCAM-MCAM BLG KE AKU AJAA"
+  }, 1000);
+
+  setTimeout(() => {
+    document.getElementById("text").innerHTML =
+    "KAMU HARUSSSSS SEMANGATTTTT JANGAN BIARIN ORG LAIN BKINN MOOD KMU RUSAKKK BEB, KMU HRUS HAPPY TRUS YAAA";
+  }, 2500);
+
+  setTimeout(() => {
+    document.getElementById("text").innerHTML =
+    "OIYAAA SEBENTARR ISTIRAHAT CPATT YA SUPAYA BADAN NYAAA GSAKITTT LAGIIII";
+  }, 4000);
+}
+</script>
+
+</body>
+</html>
